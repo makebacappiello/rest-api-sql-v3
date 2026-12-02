@@ -14,6 +14,9 @@ exports.authenticateUser = async (req, res, next) => {
   // Get the email and password sent in the request (undefined if none)  const credentials = auth(req);
   let authenticated = false;
 
+  // Parse the user's credentials from the Authorization header.
+  const credentials = auth(req);
+
   if (credentials) {
     // Look up the user by email
     const user = await User.findOne({
